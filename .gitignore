@@ -1,0 +1,30 @@
+# Dependencies
+node_modules/
+
+# Build output
+dist/
+apps/web/dist/
+coverage/
+
+# Local state — contains the SQLite store, encrypted provider keys, master.key,
+# per-task git workspaces (with cloned remote repos) and artifacts. NEVER commit.
+.shipyard/
+.shipyard-demo/
+
+# Secrets / environment
+.env
+.env.*
+!.env.example
+*.key
+*.pem
+*.p12
+
+# Local agent/editor state
+.pi/
+
+# Logs
+*.log
+
+# OS
+.DS_Store
+Thumbs.db

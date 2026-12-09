@@ -1,0 +1,44 @@
+{
+  "name": "shipyard",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Open, model-agnostic autonomous software engineering platform built on Agent Skills and MCP",
+  "workspaces": [
+    "packages/*",
+    "apps/*"
+  ],
+  "engines": {
+    "node": ">=22.5.0"
+  },
+  "scripts": {
+    "dev": "node scripts/dev.mjs",
+    "build": "node scripts/build.mjs",
+    "start": "node packages/server/dist/server.mjs",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "skills": "tsx packages/skills/src/cli.ts",
+    "skills:validate": "tsx packages/skills/src/cli.ts validate",
+    "skills:catalog": "tsx packages/skills/src/cli.ts catalog --write",
+    "mcp": "tsx packages/cli/src/cli.ts mcp",
+    "demo": "tsx scripts/demo.ts",
+    "shipyard": "tsx packages/cli/src/cli.ts",
+    "demo:exit": "tsx scripts/demo.ts --exit"
+  },
+  "devDependencies": {
+    "@types/express": "^5.0.6",
+    "@types/node": "^22.20.5",
+    "@types/react": "^19.3.0",
+    "@types/react-dom": "^19.3.0",
+    "@vitejs/plugin-react": "^6.3.0",
+    "esbuild": "^0.28.2",
+    "tsx": "^4.23.15",
+    "typescript": "^5.9.3",
+    "vite": "^8.3.8",
+    "vitest": "^5.1.0"
+  },
+  "bin": {
+    "shipyard": "./packages/cli/dist/cli.mjs"
+  }
+}

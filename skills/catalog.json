@@ -1,0 +1,1334 @@
+{
+  "generatedAt": "2026-11-26T21:01:11.982Z",
+  "shipyardVersion": "0.1.0",
+  "count": 24,
+  "licenses": [
+    "Apache-2.0"
+  ],
+  "categories": [
+    {
+      "category": "delivery",
+      "count": 4
+    },
+    {
+      "category": "development",
+      "count": 6
+    },
+    {
+      "category": "engineering-discovery",
+      "count": 4
+    },
+    {
+      "category": "quality",
+      "count": 7
+    },
+    {
+      "category": "review",
+      "count": 2
+    },
+    {
+      "category": "workflow",
+      "count": 1
+    }
+  ],
+  "skills": [
+    {
+      "name": "bug-fixing",
+      "description": "Investigate and fix bugs by reproducing first, finding the root cause, adding a regression test, and applying the smallest correct fix. Use for defects, crashes, incorrect behaviour, and regressions.",
+      "version": "1.0.0",
+      "category": "development",
+      "tags": [
+        "bug",
+        "fix",
+        "root-cause",
+        "regression-test",
+        "debugging"
+      ],
+      "license": "Apache-2.0",
+      "compatibility": {
+        "shipyard": ">=0.1.0",
+        "agents": [
+          "claude-code",
+          "cursor",
+          "codex",
+          "opencode",
+          "any-agent-skills-compatible"
+        ]
+      },
+      "inputs": [
+        "bug report",
+        "reproduction steps",
+        "expected vs actual behaviour",
+        "workspace"
+      ],
+      "outputs": [
+        "root cause explanation",
+        "regression test",
+        "minimal fix",
+        "validation evidence"
+      ],
+      "prerequisites": [
+        "Issue analysis with reproduction steps, or enough information to construct them.",
+        "Repository profile and the canonical test command.",
+        "A workspace where the bug can be reproduced."
+      ],
+      "allowedTools": [
+        "read",
+        "search",
+        "write",
+        "shell",
+        "git"
+      ],
+      "dependencies": [
+        "issue-analysis",
+        "repository-exploration"
+      ],
+      "path": "bug-fixing",
+      "checksum": "aa2494ac40ac2d8c"
+    },
+    {
+      "name": "ci-investigation",
+      "description": "Investigate CI pipeline failures: locate the first failing job, retrieve logs, classify infrastructure versus code causes, reproduce locally, and recommend or implement a fix. Use when a build, test, or deployment pipeline fails.",
+      "version": "1.0.0",
+      "category": "delivery",
+      "tags": [
+        "ci",
+        "pipeline",
+        "github-actions",
+        "gitlab-ci",
+        "build-failure"
+      ],
+      "license": "Apache-2.0",
+      "compatibility": {
+        "shipyard": ">=0.1.0",
+        "agents": [
+          "claude-code",
+          "cursor",
+          "codex",
+          "opencode",
+          "any-agent-skills-compatible"
+        ]
+      },
+      "inputs": [
+        "pipeline run URL or ID",
+        "failing job logs",
+        "commit/ref",
+        "CI configuration"
+      ],
+      "outputs": [
+        "failure classification",
+        "first failing step",
+        "root cause",
+        "fix or rerun recommendation",
+        "verification evidence"
+      ],
+      "prerequisites": [
+        "Access to CI logs and run metadata (read-only credentials).",
+        "The failing commit/ref and the base branch.",
+        "A local workspace capable of running the failing command."
+      ],
+      "allowedTools": [
+        "read",
+        "search",
+        "shell",
+        "ci-api"
+      ],
+      "dependencies": [
+        "test-execution",
+        "failure-investigation"
+      ],
+      "path": "ci-investigation",
+      "checksum": "dcd5ae71d3b909d8"
+    },
+    {
+      "name": "code-refactoring",
+      "description": "Refactor existing code safely while preserving observable behaviour, using characterization tests, small reversible steps, and continuous validation. Use for restructuring, simplification, deduplication, and technical-debt reduction.",
+      "version": "1.0.0",
+      "category": "development",
+      "tags": [
+        "refactor",
+        "technical-debt",
+        "behaviour-preservation",
+        "cleanup",
+        "maintainability"
+      ],
+      "license": "Apache-2.0",
+      "compatibility": {
+        "shipyard": ">=0.1.0",
+        "agents": [
+          "claude-code",
+          "cursor",
+          "codex",
+          "opencode",
+          "any-agent-skills-compatible"
+        ]
+      },
+      "inputs": [
+        "refactoring goal",
+        "target files/modules",
+        "existing tests",
+        "behaviour contract"
+      ],
+      "outputs": [
+        "refactored code",
+        "characterization/regression tests",
+        "behaviour-preservation evidence",
+        "complexity metrics"
+      ],
+      "prerequisites": [
+        "A working test suite, or time to add characterization tests first.",
+        "Repository profile and conventions.",
+        "A clear statement of the behaviour contract to preserve."
+      ],
+      "allowedTools": [
+        "read",
+        "search",
+        "write",
+        "shell",
+        "git"
+      ],
+      "dependencies": [
+        "repository-exploration",
+        "test-strategy"
+      ],
+      "path": "code-refactoring",
+      "checksum": "3c89ffc2992aedb0"
+    },
+    {
+      "name": "code-review",
+      "description": "Independently review a change for correctness, maintainability, tests, compatibility, and unintended behaviour. Use after implementation and before delivery, with a fresh context and the diff as the primary artifact.",
+      "version": "1.0.0",
+      "category": "review",
+      "tags": [
+        "code-review",
+        "correctness",
+        "maintainability",
+        "diff",
+        "findings"
+      ],
+      "license": "Apache-2.0",
+      "compatibility": {
+        "shipyard": ">=0.1.0",
+        "agents": [
+          "claude-code",
+          "cursor",
+          "codex",
+          "opencode",
+          "any-agent-skills-compatible"
+        ]
+      },
+      "inputs": [
+        "diff",
+        "requirements",
+        "test evidence",
+        "repository conventions"
+      ],
+      "outputs": [
+        "structured findings",
+        "review verdict",
+        "blocking issues list",
+        "test gap recommendations"
+      ],
+      "prerequisites": [
+        "The complete diff against the base branch.",
+        "Acceptance criteria and requirements.",
+        "Test results and repository conventions.",
+        "Fresh context: do not rely on the author’s summary alone."
+      ],
+      "allowedTools": [
+        "read",
+        "search",
+        "shell",
+        "git-diff"
+      ],
+      "dependencies": [
+        "quality-assessment",
+        "regression-analysis"
+      ],
+      "path": "code-review",
+      "checksum": "f263ffcb1ec25e4f"
+    },
+    {
+      "name": "cross-repository-development",
+      "description": "Coordinate changes across multiple repositories: map dependencies, define contracts, sequence rollouts, and keep every repository independently valid. Use for shared-library upgrades, API changes, and coordinated feature delivery.",
+      "version": "1.0.0",
+      "category": "development",
+      "tags": [
+        "cross-repo",
+        "monorepo",
+        "coordination",
+        "contracts",
+        "rollout"
+      ],
+      "license": "Apache-2.0",
+      "compatibility": {
+        "shipyard": ">=0.1.0",
+        "agents": [
+          "claude-code",
+          "cursor",
+          "codex",
+          "opencode",
+          "any-agent-skills-compatible"
+        ]
+      },
+      "inputs": [
+        "repositories and ownership",
+        "dependency graph/contracts",
+        "requirements",
+        "rollout constraints"
+      ],
+      "outputs": [
+        "dependency/impact map",
+        "contract change plan",
+        "ordered PR plan",
+        "compatibility and rollout plan"
+      ],
+      "prerequisites": [
+        "Access to every affected repository.",
+        "Dependency graph: who consumes whom, and which versions.",
+        "Requirements and acceptance criteria for the end-to-end outcome."
+      ],
+      "allowedTools": [
+        "read",
+        "search",
+        "shell",
+        "git",
+        "cross-repo"
+      ],
+      "dependencies": [
+        "repository-exploration",
+        "implementation-planning"
+      ],
+      "path": "cross-repository-development",
+      "checksum": "00b35093536a11ac"
+    },
+    {
+      "name": "dependency-management",
+      "description": "Upgrade, add, or remove dependencies safely by reviewing changelogs, breaking changes, security advisories, licences, and compatibility. Use for version bumps, vulnerability remediation, and dependency hygiene.",
+      "version": "1.0.0",
+      "category": "development",
+      "tags": [
+        "dependencies",
+        "upgrade",
+        "security",
+        "lockfile",
+        "compatibility"
+      ],
+      "license": "Apache-2.0",
+      "compatibility": {
+        "shipyard": ">=0.1.0",
+        "agents": [
+          "claude-code",
+          "cursor",
+          "codex",
+          "opencode",
+          "any-agent-skills-compatible"
+        ]
+      },
+      "inputs": [
+        "package manager and lockfile",
+        "target dependencies or audit report",
+        "changelogs and advisories",
+        "compatibility constraints"
+      ],
+      "outputs": [
+        "upgraded dependencies and lockfile",
+        "breaking-change analysis",
+        "compatibility test evidence",
+        "rollback plan"
+      ],
+      "prerequisites": [
+        "Repository profile with package manager and lockfile.",
+        "Access to dependency metadata and changelogs (registry, advisory database).",
+        "A working test/build toolchain in the workspace."
+      ],
+      "allowedTools": [
+        "read",
+        "search",
+        "write",
+        "shell",
+        "git"
+      ],
+      "dependencies": [
+        "repository-exploration",
+        "test-execution",
+        "security-review"
+      ],
+      "path": "dependency-management",
+      "checksum": "1a271eb50b856c46"
+    },
+    {
+      "name": "documentation-development",
+      "description": "Create and update documentation that matches the code: READMEs, guides, API reference, docstrings, examples, changelogs, and migration notes. Use when a change alters documented behaviour or documentation is missing or stale.",
+      "version": "1.0.0",
+      "category": "development",
+      "tags": [
+        "documentation",
+        "readme",
+        "api-docs",
+        "changelog",
+        "examples"
+      ],
+      "license": "Apache-2.0",
+      "compatibility": {
+        "shipyard": ">=0.1.0",
+        "agents": [
+          "claude-code",
+          "cursor",
+          "codex",
+          "opencode",
+          "any-agent-skills-compatible"
+        ]
+      },
+      "inputs": [
+        "code/diff",
+        "target audience",
+        "existing docs and style guide",
+        "acceptance criteria"
+      ],
+      "outputs": [
+        "documentation changes",
+        "verified examples",
+        "changelog entry",
+        "docs consistency check"
+      ],
+      "prerequisites": [
+        "The implementation or a reviewed diff to document.",
+        "Repository profile and documentation conventions.",
+        "Audience and the task the documentation must support."
+      ],
+      "allowedTools": [
+        "read",
+        "search",
+        "write",
+        "shell"
+      ],
+      "dependencies": [
+        "repository-exploration"
+      ],
+      "path": "documentation-development",
+      "checksum": "979e615e3097ff52"
+    },
+    {
+      "name": "environment-provisioning",
+      "description": "Provision isolated test environments using local processes, containers, or virtual machines, with dependencies, services, seed data, health checks, and cleanup. Use when tests need databases, caches, browsers, or service dependencies.",
+      "version": "1.0.0",
+      "category": "quality",
+      "tags": [
+        "environment",
+        "docker",
+        "podman",
+        "containers",
+        "test-infrastructure"
+      ],
+      "license": "Apache-2.0",
+      "compatibility": {
+        "shipyard": ">=0.1.0",
+        "agents": [
+          "claude-code",
+          "cursor",
+          "codex",
+          "opencode",
+          "any-agent-skills-compatible"
+        ]
+      },
+      "inputs": [
+        "service requirements",
+        "project Docker/Compose files",
+        "env var names",
+        "seed data",
+        "resource limits"
+      ],
+      "outputs": [
+        "running environment",
+        "health check evidence",
+        "connection details (no secrets)",
+        "cleanup record"
+      ],
+      "prerequisites": [
+        "Container runtime (Podman/Docker) or VM tooling, or permission to run local services.",
+        "Project requirements: images, ports, env var names, volumes, seed scripts.",
+        "Permission to create and destroy isolated resources."
+      ],
+      "allowedTools": [
+        "read",
+        "shell",
+        "container",
+        "artifacts"
+      ],
+      "dependencies": [
+        "repository-exploration"
+      ],
+      "path": "environment-provisioning",
+      "checksum": "b94f2effb61440df"
+    },
+    {
+      "name": "failure-investigation",
+      "description": "Diagnose failing and flaky tests: classify the failure, reproduce it, isolate the cause, and produce an evidence-backed handoff. Use when a test or build fails intermittently, in CI only, or for unclear reasons.",
+      "version": "1.0.0",
+      "category": "quality",
+      "tags": [
+        "debugging",
+        "flaky-tests",
+        "triage",
+        "root-cause",
+        "diagnostics"
+      ],
+      "license": "Apache-2.0",
+      "compatibility": {
+        "shipyard": ">=0.1.0",
+        "agents": [
+          "claude-code",
+          "cursor",
+          "codex",
+          "opencode",
+          "any-agent-skills-compatible"
+        ]
+      },
+      "inputs": [
+        "failure logs",
+        "test command",
+        "revision",
+        "environment details"
+      ],
+      "outputs": [
+        "failure classification",
+        "minimal reproduction",
+        "root cause hypothesis with evidence",
+        "recommended owner/action"
+      ],
+      "prerequisites": [
+        "Failure output, logs, and the command that produced them.",
+        "The revision and environment where it failed.",
+        "A workspace able to run the failing test in isolation."
+      ],
+      "allowedTools": [
+        "read",
+        "search",
+        "shell",
+        "git-history",
+        "artifacts"
+      ],
+      "dependencies": [
+        "test-execution"
+      ],
+      "path": "failure-investigation",
+      "checksum": "0b99067c7abfb539"
+    },
+    {
+      "name": "feature-development",
+      "description": "Implement new features and enhancements that follow existing repository conventions, include tests, and preserve backward compatibility. Use when adding capability or extending behaviour in an understood codebase.",
+      "version": "1.0.0",
+      "category": "development",
+      "tags": [
+        "feature",
+        "implementation",
+        "coding",
+        "backward-compatibility",
+        "definition-of-done"
+      ],
+      "license": "Apache-2.0",
+      "compatibility": {
+        "shipyard": ">=0.1.0",
+        "agents": [
+          "claude-code",
+          "cursor",
+          "codex",
+          "opencode",
+          "any-agent-skills-compatible"
+        ]
+      },
+      "inputs": [
+        "requirements and acceptance criteria",
+        "repository profile",
+        "implementation plan",
+        "workspace path"
+      ],
+      "outputs": [
+        "implementation diff",
+        "tests",
+        "documentation updates",
+        "self-review notes",
+        "validation evidence"
+      ],
+      "prerequisites": [
+        "Repository profile with build/test commands and conventions.",
+        "Requirements and acceptance criteria.",
+        "An implementation plan for anything beyond a local change.",
+        "A writable workspace on a task branch, never the default branch."
+      ],
+      "allowedTools": [
+        "read",
+        "search",
+        "write",
+        "shell",
+        "git"
+      ],
+      "dependencies": [
+        "repository-exploration",
+        "requirements-analysis",
+        "implementation-planning"
+      ],
+      "path": "feature-development",
+      "checksum": "ab89ce2c70392179"
+    },
+    {
+      "name": "implementation-planning",
+      "description": "Create a dependency-ordered implementation plan with file-level tasks, validation steps, risks, and rollback. Use after requirements analysis and repository exploration, before any code is written.",
+      "version": "1.0.0",
+      "category": "engineering-discovery",
+      "tags": [
+        "planning",
+        "tasks",
+        "risk",
+        "sequencing",
+        "validation"
+      ],
+      "license": "Apache-2.0",
+      "compatibility": {
+        "shipyard": ">=0.1.0",
+        "agents": [
+          "claude-code",
+          "cursor",
+          "codex",
+          "opencode",
+          "any-agent-skills-compatible"
+        ]
+      },
+      "inputs": [
+        "requirements",
+        "repository profile",
+        "constraints",
+        "validation commands"
+      ],
+      "outputs": [
+        "execution plan",
+        "ordered tasks",
+        "validation matrix",
+        "risks and mitigations",
+        "rollback plan"
+      ],
+      "prerequisites": [
+        "Requirements with acceptance criteria, or an explicit statement that planning is exploratory.",
+        "Repository profile with build/test commands and architecture map.",
+        "Known constraints: compatibility, deadlines, review requirements."
+      ],
+      "allowedTools": [
+        "read",
+        "search",
+        "shell"
+      ],
+      "dependencies": [
+        "repository-exploration",
+        "requirements-analysis"
+      ],
+      "path": "implementation-planning",
+      "checksum": "d5c97f08658a98cd"
+    },
+    {
+      "name": "issue-analysis",
+      "description": "Analyze bug reports, feature requests, and engineering tasks into a precise, evidence-based problem statement. Use when a request arrives as an issue, ticket, chat message, or free-form intent and must be understood before code is read or changed.",
+      "version": "1.1.0",
+      "category": "engineering-discovery",
+      "tags": [
+        "issue",
+        "triage",
+        "bug-report",
+        "analysis",
+        "classification"
+      ],
+      "license": "Apache-2.0",
+      "compatibility": {
+        "shipyard": ">=0.1.0",
+        "agents": [
+          "claude-code",
+          "cursor",
+          "codex",
+          "opencode",
+          "any-agent-skills-compatible"
+        ]
+      },
+      "inputs": [
+        "issue text or URL",
+        "repository identifier",
+        "related issues and pull requests"
+      ],
+      "outputs": [
+        "structured issue analysis",
+        "task type and severity",
+        "reproduction steps",
+        "acceptance hints",
+        "open questions"
+      ],
+      "prerequisites": [
+        "The raw request text (issue body, comments, linked discussion).",
+        "Optional: access to the repository and issue tracker to verify claims and find related work.",
+        "Optional: recent git history and related pull requests for prior attempts."
+      ],
+      "allowedTools": [
+        "read",
+        "search",
+        "fetch",
+        "git-history"
+      ],
+      "dependencies": [],
+      "path": "issue-analysis",
+      "checksum": "28478001f356d660"
+    },
+    {
+      "name": "pr-management",
+      "description": "Create, update, and manage pull requests and merge requests with clean commits, accurate descriptions, linked issues, test evidence, and permission-aware delivery. Use when changes are ready to deliver or an existing PR needs updating.",
+      "version": "1.0.0",
+      "category": "delivery",
+      "tags": [
+        "pull-request",
+        "merge-request",
+        "github",
+        "gitlab",
+        "delivery"
+      ],
+      "license": "Apache-2.0",
+      "compatibility": {
+        "shipyard": ">=0.1.0",
+        "agents": [
+          "claude-code",
+          "cursor",
+          "codex",
+          "opencode",
+          "any-agent-skills-compatible"
+        ]
+      },
+      "inputs": [
+        "branch and commits",
+        "base branch",
+        "PR description content",
+        "test evidence",
+        "permission settings"
+      ],
+      "outputs": [
+        "pushed branch",
+        "pull/merge request",
+        "PR number and URL",
+        "checks status",
+        "reviewer request"
+      ],
+      "prerequisites": [
+        "A clean workspace with the validated change committed on a feature branch.",
+        "Host credentials with least privilege for branch push and PR creation.",
+        "Explicit permission to push and open a PR (Shipyard gates this by settings and autonomy).",
+        "Commit authorship and DCO/sign-off requirements, if any."
+      ],
+      "allowedTools": [
+        "read",
+        "shell",
+        "git",
+        "git-host-api"
+      ],
+      "dependencies": [
+        "code-review",
+        "quality-assessment"
+      ],
+      "path": "pr-management",
+      "checksum": "cdb4c02fc663c1c7"
+    },
+    {
+      "name": "quality-assessment",
+      "description": "Assess the overall quality and readiness of a change using executed evidence: tests, static analysis, coverage, review findings, risk, and acceptance criteria. Use before delivery or when deciding whether a change is safe to merge.",
+      "version": "1.0.0",
+      "category": "quality",
+      "tags": [
+        "quality-gate",
+        "release-readiness",
+        "evidence",
+        "risk",
+        "acceptance"
+      ],
+      "license": "Apache-2.0",
+      "compatibility": {
+        "shipyard": ">=0.1.0",
+        "agents": [
+          "claude-code",
+          "cursor",
+          "codex",
+          "opencode",
+          "any-agent-skills-compatible"
+        ]
+      },
+      "inputs": [
+        "diff",
+        "acceptance criteria",
+        "validation results",
+        "review findings",
+        "risk context"
+      ],
+      "outputs": [
+        "quality verdict",
+        "evidence summary",
+        "blocking findings",
+        "residual risk",
+        "merge recommendation"
+      ],
+      "prerequisites": [
+        "Executed validation results (tests, build, lint, typecheck, security scan).",
+        "Acceptance criteria and the change diff.",
+        "Review findings and known risks."
+      ],
+      "allowedTools": [
+        "read",
+        "search",
+        "shell",
+        "artifacts"
+      ],
+      "dependencies": [
+        "test-execution",
+        "code-review",
+        "security-review",
+        "regression-analysis"
+      ],
+      "path": "quality-assessment",
+      "checksum": "f0f0eba44798f391"
+    },
+    {
+      "name": "regression-analysis",
+      "description": "Identify possible regressions introduced by a change: select affected tests, compare behaviour against the base revision, and recommend regression coverage. Use after implementation, during review, and for bug fixes and refactors.",
+      "version": "1.0.0",
+      "category": "quality",
+      "tags": [
+        "regression",
+        "test-selection",
+        "bisect",
+        "compatibility",
+        "impact-analysis"
+      ],
+      "license": "Apache-2.0",
+      "compatibility": {
+        "shipyard": ">=0.1.0",
+        "agents": [
+          "claude-code",
+          "cursor",
+          "codex",
+          "opencode",
+          "any-agent-skills-compatible"
+        ]
+      },
+      "inputs": [
+        "diff",
+        "base revision",
+        "test topology",
+        "dependency graph"
+      ],
+      "outputs": [
+        "impact map",
+        "selected regression tests",
+        "behaviour comparison evidence",
+        "regression gaps"
+      ],
+      "prerequisites": [
+        "The change diff and base revision.",
+        "Repository profile and dependency graph.",
+        "Working test commands and (ideally) CI history."
+      ],
+      "allowedTools": [
+        "read",
+        "search",
+        "shell",
+        "git-history"
+      ],
+      "dependencies": [
+        "repository-exploration",
+        "test-execution"
+      ],
+      "path": "regression-analysis",
+      "checksum": "3b56e0d80c4eff80"
+    },
+    {
+      "name": "release-preparation",
+      "description": "Prepare a change or release for delivery: determine semantic version impact, update changelog and release notes, verify release requirements, and define rollout and rollback. Use before tagging, publishing, or deploying a release.",
+      "version": "1.0.0",
+      "category": "delivery",
+      "tags": [
+        "release",
+        "changelog",
+        "semver",
+        "versioning",
+        "rollout"
+      ],
+      "license": "Apache-2.0",
+      "compatibility": {
+        "shipyard": ">=0.1.0",
+        "agents": [
+          "claude-code",
+          "cursor",
+          "codex",
+          "opencode",
+          "any-agent-skills-compatible"
+        ]
+      },
+      "inputs": [
+        "release range/commits",
+        "versioning policy",
+        "changelog",
+        "release criteria"
+      ],
+      "outputs": [
+        "release version",
+        "changelog and release notes",
+        "migration notes",
+        "rollout/rollback plan",
+        "readiness verdict"
+      ],
+      "prerequisites": [
+        "All changes merged and validated on the release branch.",
+        "Versioning scheme and changelog conventions.",
+        "Release permissions and approval policy (tagging/publishing/deploying)."
+      ],
+      "allowedTools": [
+        "read",
+        "search",
+        "write",
+        "shell",
+        "git",
+        "git-host-api"
+      ],
+      "dependencies": [
+        "quality-assessment",
+        "documentation-development"
+      ],
+      "path": "release-preparation",
+      "checksum": "4172c8b535de22cf"
+    },
+    {
+      "name": "repository-exploration",
+      "description": "Map an unfamiliar repository: structure, languages, dependencies, build and test commands, architecture, conventions, CI, and risk areas. Use before planning or changing code in a repository you have not fully profiled, and whenever you need canonical build or test commands.",
+      "version": "1.0.0",
+      "category": "engineering-discovery",
+      "tags": [
+        "repository",
+        "architecture",
+        "dependencies",
+        "conventions",
+        "onboarding"
+      ],
+      "license": "Apache-2.0",
+      "compatibility": {
+        "shipyard": ">=0.1.0",
+        "agents": [
+          "claude-code",
+          "cursor",
+          "codex",
+          "opencode",
+          "any-agent-skills-compatible"
+        ]
+      },
+      "inputs": [
+        "workspace path",
+        "target revision or branch",
+        "optional focus area"
+      ],
+      "outputs": [
+        "repository profile",
+        "canonical commands",
+        "architecture summary",
+        "conventions",
+        "risk areas"
+      ],
+      "prerequisites": [
+        "A local checkout at the target revision, or the ability to clone it.",
+        "Read access to CI configuration, docs, and git history.",
+        "Optional: issue/PR history for related-work discovery."
+      ],
+      "allowedTools": [
+        "read",
+        "search",
+        "shell",
+        "git-history"
+      ],
+      "dependencies": [],
+      "path": "repository-exploration",
+      "checksum": "e141299e35aa0bc4"
+    },
+    {
+      "name": "requirements-analysis",
+      "description": "Convert a request into testable implementation requirements with acceptance criteria, non-goals, constraints, edge cases, and traceability. Use after issue analysis when work must be scoped before planning or coding.",
+      "version": "1.0.0",
+      "category": "engineering-discovery",
+      "tags": [
+        "requirements",
+        "acceptance-criteria",
+        "scope",
+        "user-stories",
+        "edge-cases"
+      ],
+      "license": "Apache-2.0",
+      "compatibility": {
+        "shipyard": ">=0.1.0",
+        "agents": [
+          "claude-code",
+          "cursor",
+          "codex",
+          "opencode",
+          "any-agent-skills-compatible"
+        ]
+      },
+      "inputs": [
+        "issue analysis",
+        "repository profile",
+        "existing behaviour and constraints"
+      ],
+      "outputs": [
+        "requirements document",
+        "numbered acceptance criteria",
+        "non-goals",
+        "edge cases",
+        "traceability matrix"
+      ],
+      "prerequisites": [
+        "An issue analysis or equivalent problem statement.",
+        "Knowledge of the affected components (run repository exploration if needed).",
+        "Optional: a requester or product owner available to resolve blocking ambiguity."
+      ],
+      "allowedTools": [
+        "read",
+        "search"
+      ],
+      "dependencies": [
+        "issue-analysis"
+      ],
+      "path": "requirements-analysis",
+      "checksum": "e71e0925d1faccf3"
+    },
+    {
+      "name": "review-feedback-resolution",
+      "description": "Understand and address pull request review comments: classify actionable requests, implement corrections, re-run relevant tests, push updates, and reply to each comment. Use in the autonomous PR review loop or when a reviewer requests changes.",
+      "version": "1.0.0",
+      "category": "delivery",
+      "tags": [
+        "review-feedback",
+        "pull-request",
+        "iteration",
+        "comments",
+        "collaboration"
+      ],
+      "license": "Apache-2.0",
+      "compatibility": {
+        "shipyard": ">=0.1.0",
+        "agents": [
+          "claude-code",
+          "cursor",
+          "codex",
+          "opencode",
+          "any-agent-skills-compatible"
+        ]
+      },
+      "inputs": [
+        "review comments",
+        "PR diff and branch",
+        "test evidence",
+        "iteration budget"
+      ],
+      "outputs": [
+        "updated commits",
+        "replies per comment",
+        "re-run test evidence",
+        "resolution summary",
+        "escalations"
+      ],
+      "prerequisites": [
+        "Read access to review comments and CI status.",
+        "A workspace on the PR branch.",
+        "Permission to push updates.",
+        "A bounded iteration budget (max rounds)."
+      ],
+      "allowedTools": [
+        "read",
+        "search",
+        "write",
+        "shell",
+        "git",
+        "git-host-api"
+      ],
+      "dependencies": [
+        "code-review",
+        "test-execution",
+        "pr-management"
+      ],
+      "path": "review-feedback-resolution",
+      "checksum": "835036d1b1742f56"
+    },
+    {
+      "name": "security-review",
+      "description": "Identify security vulnerabilities in a change: authentication, authorization, injection, secrets, unsafe deserialisation, SSRF, path traversal, cryptography, supply chain, and sensitive-data exposure. Use for security-sensitive changes and before merging untrusted-input paths.",
+      "version": "1.0.0",
+      "category": "review",
+      "tags": [
+        "security",
+        "owasp",
+        "vulnerability",
+        "authz",
+        "secrets",
+        "threat-model"
+      ],
+      "license": "Apache-2.0",
+      "compatibility": {
+        "shipyard": ">=0.1.0",
+        "agents": [
+          "claude-code",
+          "cursor",
+          "codex",
+          "opencode",
+          "any-agent-skills-compatible"
+        ]
+      },
+      "inputs": [
+        "diff",
+        "architecture and data-flow context",
+        "dependency manifest",
+        "threat model or assets"
+      ],
+      "outputs": [
+        "security findings with severity",
+        "threat model notes",
+        "remediation guidance",
+        "security verdict"
+      ],
+      "prerequisites": [
+        "The change diff and architecture context.",
+        "Knowledge of trust boundaries and data flows.",
+        "Access to dependency audit and secret-scanning tools when available."
+      ],
+      "allowedTools": [
+        "read",
+        "search",
+        "shell",
+        "dependency-audit"
+      ],
+      "dependencies": [
+        "code-review",
+        "dependency-management"
+      ],
+      "path": "security-review",
+      "checksum": "21e35de1eda86c84"
+    },
+    {
+      "name": "shipyard-workflow",
+      "description": "Execute an engineering change through the full Shipyard pipeline policy: classify, explore, require, plan, implement, test, repair, review, validate, deliver — with honest failure reporting and approval gates. Use for any non-trivial code change when you want the same enforced process the Shipyard control plane runs, in order, without skipping stages.",
+      "version": "1.0.0",
+      "category": "workflow",
+      "tags": [
+        "pipeline",
+        "policy",
+        "process",
+        "quality-gate",
+        "orchestration",
+        "honest-failure"
+      ],
+      "license": "Apache-2.0",
+      "compatibility": {
+        "shipyard": ">=0.1.0",
+        "agents": [
+          "claude-code",
+          "cursor",
+          "codex",
+          "opencode",
+          "any-agent-skills-compatible"
+        ]
+      },
+      "inputs": [
+        "change request",
+        "repository workspace",
+        "approval decisions"
+      ],
+      "outputs": [
+        "implemented change",
+        "executed test evidence",
+        "review findings and resolutions",
+        "delivery artifact (branch, commit, or PR)"
+      ],
+      "prerequisites": [
+        "A repository checkout and a concrete change request (issue, bug report, or feature description).",
+        "Access to the project test commands (or the ability to discover them via repository-exploration).",
+        "The sibling skills available for loading: repository-exploration, requirements-analysis, implementation-planning, bug-fixing or feature-development, test-execution, code-review, security-review, quality-assessment."
+      ],
+      "allowedTools": [
+        "read",
+        "search",
+        "shell",
+        "edit",
+        "artifacts"
+      ],
+      "dependencies": [
+        "repository-exploration",
+        "requirements-analysis",
+        "implementation-planning",
+        "bug-fixing",
+        "feature-development",
+        "test-execution",
+        "code-review",
+        "security-review",
+        "quality-assessment"
+      ],
+      "path": "shipyard-workflow",
+      "checksum": "60debff1a4ca8ef6"
+    },
+    {
+      "name": "test-development",
+      "description": "Generate unit, integration, API, and end-to-end tests that are deterministic, isolated, and meaningful. Use when implementing a change, fixing a bug, or filling coverage gaps defined by a test strategy.",
+      "version": "1.0.0",
+      "category": "quality",
+      "tags": [
+        "tests",
+        "unit-test",
+        "integration-test",
+        "e2e",
+        "fixtures"
+      ],
+      "license": "Apache-2.0",
+      "compatibility": {
+        "shipyard": ">=0.1.0",
+        "agents": [
+          "claude-code",
+          "cursor",
+          "codex",
+          "opencode",
+          "any-agent-skills-compatible"
+        ]
+      },
+      "inputs": [
+        "test strategy",
+        "code under test",
+        "framework and conventions",
+        "fixtures/factories"
+      ],
+      "outputs": [
+        "new/updated tests",
+        "fixtures",
+        "test execution evidence",
+        "coverage notes"
+      ],
+      "prerequisites": [
+        "Test strategy or acceptance criteria.",
+        "Repository test framework and conventions.",
+        "A runnable test command and workspace."
+      ],
+      "allowedTools": [
+        "read",
+        "search",
+        "write",
+        "shell"
+      ],
+      "dependencies": [
+        "test-strategy",
+        "repository-exploration"
+      ],
+      "path": "test-development",
+      "checksum": "7e0af8ae8e8ce94b"
+    },
+    {
+      "name": "test-execution",
+      "description": "Execute test suites and interpret results with real evidence: detect the canonical command, run it in an isolated environment, capture logs and artifacts, and distinguish implementation failures from environment failures. Use whenever validation must be proven, not assumed.",
+      "version": "1.0.0",
+      "category": "quality",
+      "tags": [
+        "test-execution",
+        "validation",
+        "ci",
+        "logs",
+        "artifacts"
+      ],
+      "license": "Apache-2.0",
+      "compatibility": {
+        "shipyard": ">=0.1.0",
+        "agents": [
+          "claude-code",
+          "cursor",
+          "codex",
+          "opencode",
+          "any-agent-skills-compatible"
+        ]
+      },
+      "inputs": [
+        "test command",
+        "workspace",
+        "environment requirements",
+        "expected outcomes"
+      ],
+      "outputs": [
+        "execution evidence",
+        "pass/fail summary",
+        "parsed counts",
+        "failure classification",
+        "artifacts"
+      ],
+      "prerequisites": [
+        "Repository profile with the canonical test command.",
+        "An isolated workspace with dependencies installed.",
+        "Environment requirements: services, credentials, fixtures, timeouts."
+      ],
+      "allowedTools": [
+        "read",
+        "search",
+        "shell",
+        "artifacts"
+      ],
+      "dependencies": [
+        "test-strategy",
+        "environment-provisioning"
+      ],
+      "path": "test-execution",
+      "checksum": "ea30d86d648a997f"
+    },
+    {
+      "name": "test-strategy",
+      "description": "Design a risk-based test strategy for a change: test levels, coverage targets, environments, data, and exit criteria. Use before writing tests or when deciding what validation is sufficient for a feature, fix, or upgrade.",
+      "version": "1.0.0",
+      "category": "quality",
+      "tags": [
+        "testing",
+        "strategy",
+        "coverage",
+        "risk",
+        "test-plan"
+      ],
+      "license": "Apache-2.0",
+      "compatibility": {
+        "shipyard": ">=0.1.0",
+        "agents": [
+          "claude-code",
+          "cursor",
+          "codex",
+          "opencode",
+          "any-agent-skills-compatible"
+        ]
+      },
+      "inputs": [
+        "change description",
+        "acceptance criteria",
+        "repository test topology",
+        "risk assessment"
+      ],
+      "outputs": [
+        "test strategy",
+        "test-level matrix",
+        "coverage targets",
+        "environment plan",
+        "exit criteria"
+      ],
+      "prerequisites": [
+        "Requirements and acceptance criteria.",
+        "Repository profile with existing test commands, frameworks, and test topology.",
+        "Risk context: blast radius, compatibility constraints, regulated or security-sensitive areas."
+      ],
+      "allowedTools": [
+        "read",
+        "search",
+        "shell"
+      ],
+      "dependencies": [
+        "requirements-analysis",
+        "repository-exploration"
+      ],
+      "path": "test-strategy",
+      "checksum": "943c529ec48eeb24"
+    }
+  ]
+}

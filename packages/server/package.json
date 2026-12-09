@@ -1,0 +1,24 @@
+{
+  "name": "@shipyard/server",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "main": "./src/index.ts",
+  "types": "./src/index.ts",
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "dependencies": {
+    "zod": "^4.6.7",
+    "express": "^5.3.0",
+    "@shipyard/shared": "*",
+    "@shipyard/skills": "*",
+    "@shipyard/store": "*",
+    "@shipyard/providers": "*",
+    "@shipyard/git": "*",
+    "@shipyard/agents": "*",
+    "@shipyard/mcp": "*",
+    "@shipyard/sandbox": "*",
+    "@shipyard/repo-intel": "*"
+  }
+}

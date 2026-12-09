@@ -1,0 +1,15 @@
+{
+  "name": "@shipyard/cli",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "main": "./src/cli.ts",
+  "bin": { "shipyard": "./dist/cli.mjs" },
+  "dependencies": {
+    "@shipyard/shared": "*",
+    "@shipyard/store": "*",
+    "@shipyard/skills": "*",
+    "@shipyard/server": "*",
+    "@shipyard/mcp": "*"
+  }
+}
